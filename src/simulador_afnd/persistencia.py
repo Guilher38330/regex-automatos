@@ -9,6 +9,9 @@ from .nucleo import EPSILON, Automato
 
 
 def normalizar_simbolo(texto):
+    # um caractere sozinho é sempre ele mesmo (senão o espaço viraria ε)
+    if isinstance(texto, str) and len(texto) == 1:
+        return texto
     s = str(texto).strip()
     if s == "" or s.lower() in ("eps", "epsilon") or s == EPSILON:
         return EPSILON

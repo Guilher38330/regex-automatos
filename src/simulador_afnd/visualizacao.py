@@ -269,10 +269,14 @@ def _renderizar_para_arquivo(dot, nome_base, pasta="saidas"):
     return dot.render(caminho_base, format="png", cleanup=True)
 
 
-def exibir_grafo(automato, estados_ativos=None):
+# nome_arquivo pode ter pasta (ex.: docs/img/abc_afd); sem pasta, vai para saidas/
+def exibir_grafo(automato, estados_ativos=None, nome_arquivo="grafo"):
     if graphviz is None or shutil.which("dot") is None:
         return None
-    caminho = _renderizar_para_arquivo(desenhar_automato(automato, estados_ativos), "grafo")
+    pasta = os.path.dirname(nome_arquivo) or "saidas"
+    caminho = _renderizar_para_arquivo(
+        desenhar_automato(automato, estados_ativos), os.path.basename(nome_arquivo), pasta
+    )
     if caminho:
         print(f"Grafo salvo em: {caminho}")
     return caminho
@@ -370,3 +374,22 @@ def simular_terminal(automato, entrada, passo_a_passo=True, mostrar_graficos=Tru
 
     return simulador
 
+
+
+# mostra os passos de uma conversão; no passo a passo funciona igual à simulação
+# ('q' só para de mostrar, o resultado já foi calculado)
+def exibir_passos(passos, passo_a_passo=True):
+    for i, passo in enumerate(passos, 1):
+        print("-" * 55)
+        print(f"Passo {i}/{len(passos)}: {passo.titulo}")
+        for linha in passo.linhas:
+            print("   ", linha)
+
+        if passo_a_passo and i < len(passos):
+            cmd = input("Enter = próximo passo | 't' = mostrar tudo | 'q' = pular: ").strip().lower()
+            if cmd == "q":
+                print("Exibição dos passos interrompida (o resultado continua valendo).")
+                break
+            if cmd == "t":
+                passo_a_passo = False
+    print("-" * 55)
