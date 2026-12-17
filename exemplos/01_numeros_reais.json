@@ -1,0 +1,550 @@
+{
+  "nome": "Números Reais (com notação científica)",
+  "descricao": "AFND-ε que reconhece números reais com sinal opcional, parte decimal e expoente (e/E).",
+  "alfabeto": [
+    "+",
+    "-",
+    ".",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "E",
+    "e"
+  ],
+  "estados": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8",
+    "qf"
+  ],
+  "estado_inicial": "q0",
+  "estados_finais": [
+    "qf"
+  ],
+  "transicoes": [
+    {
+      "origem": "q0",
+      "simbolo": "+",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "-",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "ε",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "0",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "1",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "2",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "3",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "4",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "5",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "6",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "7",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "8",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "9",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": ".",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "0",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "1",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "2",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "3",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "4",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "5",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "6",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "7",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "8",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "9",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "ε",
+      "destinos": [
+        "q5"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "0",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "1",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "2",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "3",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "4",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "5",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "6",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "7",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "8",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "9",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "0",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "1",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "2",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "3",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "4",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "5",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "6",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "7",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "8",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "9",
+      "destinos": [
+        "q4"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "ε",
+      "destinos": [
+        "q5"
+      ]
+    },
+    {
+      "origem": "q5",
+      "simbolo": "E",
+      "destinos": [
+        "q6"
+      ]
+    },
+    {
+      "origem": "q5",
+      "simbolo": "e",
+      "destinos": [
+        "q6"
+      ]
+    },
+    {
+      "origem": "q5",
+      "simbolo": "ε",
+      "destinos": [
+        "qf"
+      ]
+    },
+    {
+      "origem": "q6",
+      "simbolo": "+",
+      "destinos": [
+        "q7"
+      ]
+    },
+    {
+      "origem": "q6",
+      "simbolo": "-",
+      "destinos": [
+        "q7"
+      ]
+    },
+    {
+      "origem": "q6",
+      "simbolo": "ε",
+      "destinos": [
+        "q7"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "0",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "1",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "2",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "3",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "4",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "5",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "6",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "7",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "8",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q7",
+      "simbolo": "9",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "0",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "1",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "2",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "3",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "4",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "5",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "6",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "7",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "8",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "9",
+      "destinos": [
+        "q8"
+      ]
+    },
+    {
+      "origem": "q8",
+      "simbolo": "ε",
+      "destinos": [
+        "qf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1307 @@
+{
+  "nome": "Placas de Veículos (Mercosul e Antiga)",
+  "descricao": "AFND-ε que reconhece placas brasileiras no padrão Mercosul (LLLNLNN) ou antigo (LLLNNNN / LLL-NNNN).",
+  "alfabeto": [
+    "-",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "estados": [
+    "a0",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "m0",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "q0",
+    "q1",
+    "q2",
+    "q3"
+  ],
+  "estado_inicial": "q0",
+  "estados_finais": [
+    "a5",
+    "m4"
+  ],
+  "transicoes": [
+    {
+      "origem": "a0",
+      "simbolo": "-",
+      "destinos": [
+        "a1"
+      ]
+    },
+    {
+      "origem": "a0",
+      "simbolo": "ε",
+      "destinos": [
+        "a1"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "0",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "1",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "2",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "3",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "4",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "5",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "6",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "7",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "8",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a1",
+      "simbolo": "9",
+      "destinos": [
+        "a2"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "0",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "1",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "2",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "3",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "4",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "5",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "6",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "7",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "8",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a2",
+      "simbolo": "9",
+      "destinos": [
+        "a3"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "0",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "1",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "2",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "3",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "4",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "5",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "6",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "7",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "8",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a3",
+      "simbolo": "9",
+      "destinos": [
+        "a4"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "0",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "1",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "2",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "3",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "4",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "5",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "6",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "7",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "8",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "a4",
+      "simbolo": "9",
+      "destinos": [
+        "a5"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "0",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "1",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "2",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "3",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "4",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "5",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "6",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "7",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "8",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m0",
+      "simbolo": "9",
+      "destinos": [
+        "m1"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "A",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "B",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "C",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "D",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "E",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "F",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "G",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "H",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "I",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "J",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "K",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "L",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "M",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "N",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "O",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "P",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "Q",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "R",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "S",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "T",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "U",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "V",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "W",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "X",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "Y",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m1",
+      "simbolo": "Z",
+      "destinos": [
+        "m2"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "0",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "1",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "2",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "3",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "4",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "5",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "6",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "7",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "8",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m2",
+      "simbolo": "9",
+      "destinos": [
+        "m3"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "0",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "1",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "2",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "3",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "4",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "5",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "6",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "7",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "8",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "m3",
+      "simbolo": "9",
+      "destinos": [
+        "m4"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "A",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "B",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "C",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "D",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "E",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "F",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "G",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "H",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "I",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "J",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "K",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "L",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "M",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "N",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "O",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "P",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "Q",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "R",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "S",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "T",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "U",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "V",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "W",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "X",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "Y",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "Z",
+      "destinos": [
+        "q1"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "A",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "B",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "C",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "D",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "E",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "F",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "G",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "H",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "I",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "J",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "K",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "L",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "M",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "N",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "O",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "P",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "Q",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "R",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "S",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "T",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "U",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "V",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "W",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "X",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "Y",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "Z",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "A",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "B",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "C",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "D",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "E",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "F",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "G",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "H",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "I",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "J",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "K",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "L",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "M",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "N",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "O",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "P",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "Q",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "R",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "S",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "T",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "U",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "V",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "W",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "X",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "Y",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "Z",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "ε",
+      "destinos": [
+        "a0",
+        "m0"
+      ]
+    }
+  ]
+}

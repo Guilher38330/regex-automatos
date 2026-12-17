@@ -1,0 +1,74 @@
+{
+  "nome": "Binários com '101' ou terminados em '00'",
+  "descricao": "AFND clássico sobre {0, 1} que aceita cadeias que contenham '101' ou terminem em '00'.",
+  "alfabeto": [
+    "0",
+    "1"
+  ],
+  "estados": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "estado_inicial": "q0",
+  "estados_finais": [
+    "q3",
+    "q5"
+  ],
+  "transicoes": [
+    {
+      "origem": "q0",
+      "simbolo": "0",
+      "destinos": [
+        "q0",
+        "q4"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "1",
+      "destinos": [
+        "q0",
+        "q1"
+      ]
+    },
+    {
+      "origem": "q1",
+      "simbolo": "0",
+      "destinos": [
+        "q2"
+      ]
+    },
+    {
+      "origem": "q2",
+      "simbolo": "1",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "0",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q3",
+      "simbolo": "1",
+      "destinos": [
+        "q3"
+      ]
+    },
+    {
+      "origem": "q4",
+      "simbolo": "0",
+      "destinos": [
+        "q5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "nome": "Palavras-chave de Python",
+  "descricao": "AFND-ε que reconhece as palavras reservadas if, else, for, while, def e return.",
+  "alfabeto": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+  ],
+  "estados": [
+    "def_0",
+    "def_1",
+    "def_2",
+    "def_3",
+    "else_0",
+    "else_1",
+    "else_2",
+    "else_3",
+    "else_4",
+    "for_0",
+    "for_1",
+    "for_2",
+    "for_3",
+    "if_0",
+    "if_1",
+    "if_2",
+    "q0",
+    "return_0",
+    "return_1",
+    "return_2",
+    "return_3",
+    "return_4",
+    "return_5",
+    "return_6",
+    "while_0",
+    "while_1",
+    "while_2",
+    "while_3",
+    "while_4",
+    "while_5"
+  ],
+  "estado_inicial": "q0",
+  "estados_finais": [
+    "def_3",
+    "else_4",
+    "for_3",
+    "if_2",
+    "return_6",
+    "while_5"
+  ],
+  "transicoes": [
+    {
+      "origem": "def_0",
+      "simbolo": "d",
+      "destinos": [
+        "def_1"
+      ]
+    },
+    {
+      "origem": "def_1",
+      "simbolo": "e",
+      "destinos": [
+        "def_2"
+      ]
+    },
+    {
+      "origem": "def_2",
+      "simbolo": "f",
+      "destinos": [
+        "def_3"
+      ]
+    },
+    {
+      "origem": "else_0",
+      "simbolo": "e",
+      "destinos": [
+        "else_1"
+      ]
+    },
+    {
+      "origem": "else_1",
+      "simbolo": "l",
+      "destinos": [
+        "else_2"
+      ]
+    },
+    {
+      "origem": "else_2",
+      "simbolo": "s",
+      "destinos": [
+        "else_3"
+      ]
+    },
+    {
+      "origem": "else_3",
+      "simbolo": "e",
+      "destinos": [
+        "else_4"
+      ]
+    },
+    {
+      "origem": "for_0",
+      "simbolo": "f",
+      "destinos": [
+        "for_1"
+      ]
+    },
+    {
+      "origem": "for_1",
+      "simbolo": "o",
+      "destinos": [
+        "for_2"
+      ]
+    },
+    {
+      "origem": "for_2",
+      "simbolo": "r",
+      "destinos": [
+        "for_3"
+      ]
+    },
+    {
+      "origem": "if_0",
+      "simbolo": "i",
+      "destinos": [
+        "if_1"
+      ]
+    },
+    {
+      "origem": "if_1",
+      "simbolo": "f",
+      "destinos": [
+        "if_2"
+      ]
+    },
+    {
+      "origem": "q0",
+      "simbolo": "ε",
+      "destinos": [
+        "def_0",
+        "else_0",
+        "for_0",
+        "if_0",
+        "return_0",
+        "while_0"
+      ]
+    },
+    {
+      "origem": "return_0",
+      "simbolo": "r",
+      "destinos": [
+        "return_1"
+      ]
+    },
+    {
+      "origem": "return_1",
+      "simbolo": "e",
+      "destinos": [
+        "return_2"
+      ]
+    },
+    {
+      "origem": "return_2",
+      "simbolo": "t",
+      "destinos": [
+        "return_3"
+      ]
+    },
+    {
+      "origem": "return_3",
+      "simbolo": "u",
+      "destinos": [
+        "return_4"
+      ]
+    },
+    {
+      "origem": "return_4",
+      "simbolo": "r",
+      "destinos": [
+        "return_5"
+      ]
+    },
+    {
+      "origem": "return_5",
+      "simbolo": "n",
+      "destinos": [
+        "return_6"
+      ]
+    },
+    {
+      "origem": "while_0",
+      "simbolo": "w",
+      "destinos": [
+        "while_1"
+      ]
+    },
+    {
+      "origem": "while_1",
+      "simbolo": "h",
+      "destinos": [
+        "while_2"
+      ]
+    },
+    {
+      "origem": "while_2",
+      "simbolo": "i",
+      "destinos": [
+        "while_3"
+      ]
+    },
+    {
+      "origem": "while_3",
+      "simbolo": "l",
+      "destinos": [
+        "while_4"
+      ]
+    },
+    {
+      "origem": "while_4",
+      "simbolo": "e",
+      "destinos": [
+        "while_5"
+      ]
+    }
+  ]
+}
