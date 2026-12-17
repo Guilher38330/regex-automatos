@@ -6,6 +6,10 @@
 from dataclasses import dataclass
 
 from .nucleo import EPSILON
+from .persistencia import expandir_simbolos
+
+# alfabeto usado quando a regex tem '.' ou '[^...]' e ninguém informou outro
+ALFABETO_PADRAO = "a-z, A-Z, 0-9"
 
 
 class ErroRegex(Exception):
@@ -64,6 +68,14 @@ class Mais:
 @dataclass(frozen=True)
 class Opcional:
     filho: object
+
+
+# nó temporário para '.' e '[^...]': só vira Conjunto quando o alfabeto final
+# é conhecido, por isso nunca sai de analisar()
+@dataclass(frozen=True)
+class _Qualquer:
+    excluidos: frozenset
+    posicao: int
 
 
 # ---------------------------------------------------------------------------
@@ -140,11 +152,67 @@ class _Parser:
             self.pos += 1
             return dentro
 
+        if c == "[":
+            return self.classe()
+
+        if c == ".":
+            self.pos += 1
+            return _Qualquer(frozenset(), inicio)
+
+        return Simbolo(self.literal())
+
+    # lê um caractere literal (tratando o escape \x) e avança
+    def literal(self):
+        c = self.atual()
+        inicio = self.pos
+        if c == "\\":
+            if self.pos + 1 >= len(self.regex):
+                raise ErroRegex("'\\' no fim da regex, sem nada para escapar", inicio)
+            c = self.regex[self.pos + 1]
+            self.pos += 2
+        else:
+            self.pos += 1
         if c == EPSILON:
             raise ErroRegex(f"o símbolo '{EPSILON}' é reservado para a transição vazia", inicio)
+        return c
 
+    # classe := '[' '^'? itens ']'   (']' logo no começo é literal, '-' nas pontas também)
+    def classe(self):
+        inicio = self.pos
         self.pos += 1
-        return Simbolo(c)
+        negada = False
+        if self.atual() == "^":
+            negada = True
+            self.pos += 1
+
+        simbolos = set()
+        primeiro = True
+        while True:
+            c = self.atual()
+            if c is None:
+                raise ErroRegex("'[' não foi fechado", inicio)
+            if c == "]" and not primeiro:
+                self.pos += 1
+                break
+            primeiro = False
+
+            pos_c = self.pos
+            a = self.literal()
+            # faixa a-b (o '-' antes do ']' é literal)
+            if (self.atual() == "-" and self.pos + 1 < len(self.regex)
+                    and self.regex[self.pos + 1] != "]"):
+                self.pos += 1
+                b = self.literal()
+                if ord(a) > ord(b):
+                    raise ErroRegex(f"faixa invertida '{a}-{b}'", pos_c)
+                for codigo in range(ord(a), ord(b) + 1):
+                    simbolos.add(chr(codigo))
+            else:
+                simbolos.add(a)
+
+        if negada:
+            return _Qualquer(frozenset(simbolos), inicio)
+        return Conjunto(frozenset(simbolos))
 
 
 # junta todos os símbolos que aparecem na árvore
@@ -153,6 +221,8 @@ def _coletar_simbolos(no, simbolos):
         simbolos.add(no.c)
     elif isinstance(no, Conjunto):
         simbolos.update(no.simbolos)
+    elif isinstance(no, _Qualquer):
+        simbolos.update(no.excluidos)
     elif isinstance(no, (Concat, Uniao)):
         _coletar_simbolos(no.esq, simbolos)
         _coletar_simbolos(no.dir, simbolos)
@@ -161,10 +231,58 @@ def _coletar_simbolos(no, simbolos):
     return simbolos
 
 
+# troca os nós '.' e '[^...]' por Conjunto, agora que o alfabeto é conhecido
+def _resolver(no, alfabeto):
+    if isinstance(no, _Qualquer):
+        simbolos = frozenset(alfabeto) - no.excluidos
+        if len(simbolos) == 0:
+            raise ErroRegex("a classe negada não deixa nenhum símbolo do alfabeto", no.posicao)
+        return Conjunto(simbolos)
+    if isinstance(no, Concat):
+        return Concat(_resolver(no.esq, alfabeto), _resolver(no.dir, alfabeto))
+    if isinstance(no, Uniao):
+        return Uniao(_resolver(no.esq, alfabeto), _resolver(no.dir, alfabeto))
+    if isinstance(no, (Estrela, Mais, Opcional)):
+        return type(no)(_resolver(no.filho, alfabeto))
+    return no
+
+
+# True se a regex tem '.' (fora de classe, sem escape) ou '[^'
+def precisa_alfabeto(regex):
+    i = 0
+    while i < len(regex):
+        c = regex[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c == ".":
+            return True
+        if c == "[":
+            if regex[i + 1:i + 2] == "^":
+                return True
+            # pulo o conteúdo da classe (']' logo no começo é literal)
+            i += 1
+            primeiro = True
+            while i < len(regex) and (regex[i] != "]" or primeiro):
+                if regex[i] == "\\":
+                    i += 1
+                primeiro = False
+                i += 1
+        i += 1
+    return False
+
+
 # devolve (árvore, alfabeto em ordem)
+# o alfabeto informado só é usado quando a regex tem '.' ou '[^...]'
 def analisar(regex, alfabeto=None):
     arvore = _Parser(regex).analisar()
-    return arvore, sorted(_coletar_simbolos(arvore, set()))
+    simbolos = _coletar_simbolos(arvore, set())
+    if precisa_alfabeto(regex):
+        if alfabeto is None:
+            alfabeto = expandir_simbolos(ALFABETO_PADRAO)
+        simbolos = simbolos | set(alfabeto)
+        arvore = _resolver(arvore, simbolos)
+    return arvore, sorted(simbolos)
 
 
 # ---------------------------------------------------------------------------
