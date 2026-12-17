@@ -22,11 +22,13 @@ from simulador_afnd.persistencia import expandir_simbolos
 from simulador_afnd.pipeline import descricao_com_legenda
 from simulador_afnd.regex import (
     ALFABETO_PADRAO,
+    ErroAlfabeto,
     ErroRegex,
     analisar,
     arvore_para_posfixa,
     arvore_para_texto,
     precisa_alfabeto,
+    validar_alfabeto,
 )
 from simulador_afnd.thompson import regex_para_afnd
 from simulador_afnd.visualizacao import exibir_grafo, exibir_passos, simular_terminal
@@ -42,12 +44,19 @@ def etapa_regex(regex, alfabeto=None, passo_a_passo=True, nome_grafo="regex_afnd
         print("\nErro na regex:")
         print(erro.apontar(regex))
         return None
+    except ErroAlfabeto as erro:
+        print(f"\nErro no alfabeto: {erro}")
+        return None
 
     print("\nÁrvore da regex:")
     print(arvore_para_texto(arvore))
     print("Pós-fixa:", arvore_para_posfixa(arvore))
     print("\nConstrução de Thompson (regex → AFND-ε):")
-    afnd, passos = regex_para_afnd(arvore, alfabeto_final)
+    try:
+        afnd, passos = regex_para_afnd(arvore, alfabeto_final)
+    except RecursionError:
+        print("A regex é grande demais para a construção de Thompson.")
+        return None
     exibir_passos(passos, passo_a_passo)
     exibir_grafo(afnd, nome_arquivo=nome_grafo)
     return afnd, f"AFND-ε de /{regex}/", f"Gerado a partir da regex {regex}"
@@ -81,8 +90,14 @@ def pedir_alfabeto(regex):
     if not precisa_alfabeto(regex):
         return None
     print("A regex usa '.' ou '[^...]', então preciso saber o alfabeto.")
-    texto = input(f"Alfabeto [{ALFABETO_PADRAO}]: ").strip()
-    return expandir_simbolos(texto or ALFABETO_PADRAO)
+    while True:
+        texto = input(f"Alfabeto [{ALFABETO_PADRAO}]: ").strip()
+        alfabeto = expandir_simbolos(texto or ALFABETO_PADRAO)
+        try:
+            validar_alfabeto(alfabeto)
+            return alfabeto
+        except ErroAlfabeto as erro:
+            print(f"Alfabeto inválido: {erro}")
 
 
 # roda tudo sem menu: python main.py --regex "a(b|c)*"

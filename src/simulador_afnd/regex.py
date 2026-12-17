@@ -6,6 +6,7 @@
 from dataclasses import dataclass
 
 from .nucleo import EPSILON
+from .passos import compactar
 from .persistencia import expandir_simbolos
 
 # alfabeto usado quando a regex tem '.' ou '[^...]' e ninguém informou outro
@@ -25,6 +26,11 @@ class ErroRegex(Exception):
     # mostra a regex com um ^ embaixo de onde está o erro
     def apontar(self, regex):
         return regex + "\n" + " " * self.posicao + "^ " + self.mensagem
+
+
+# alfabeto informado para '.' / '[^...]' com itens que não são um caractere só
+class ErroAlfabeto(ValueError):
+    pass
 
 
 # ---------------------------------------------------------------------------
@@ -133,9 +139,11 @@ class _Parser:
             if self.atual() == "{":
                 n, m = self.repeticao()
                 arvore = _repetir(arvore, n, m)
+                self.recusar_preguicoso()
                 continue
             operador = self.atual()
             self.pos += 1
+            self.recusar_preguicoso()
             if operador == "*":
                 arvore = Estrela(arvore)
             elif operador == "+":
@@ -166,7 +174,18 @@ class _Parser:
             self.pos += 1
             return _Qualquer(frozenset(), inicio)
 
+        if c in "^$":
+            raise ErroRegex(
+                f"'{c}' (âncora) não é suportado: a cadeia inteira já precisa casar; use \\{c} para o caractere",
+                inicio,
+            )
+
         return Simbolo(self.literal())
+
+    # no Python, '?' depois de um quantificador o deixa "preguiçoso"; aqui isso não existe
+    def recusar_preguicoso(self):
+        if self.atual() == "?":
+            raise ErroRegex("quantificador preguiçoso ('+?', '*?', '??') não é suportado", self.pos)
 
     # lê {n}, {n,} ou {n,m}; devolve (n, m) com m = None quando não tem limite
     def repeticao(self):
@@ -176,7 +195,10 @@ class _Parser:
             raise ErroRegex("'{' não foi fechado", inicio)
         conteudo = self.regex[inicio + 1:fim]
         partes = conteudo.split(",")
-        if len(partes) > 2 or not partes[0].isdigit() or (len(partes) == 2 and partes[1] != "" and not partes[1].isdigit()):
+        def numero(texto):
+            return texto.isascii() and texto.isdigit()
+
+        if len(partes) > 2 or not numero(partes[0]) or (len(partes) == 2 and partes[1] != "" and not numero(partes[1])):
             raise ErroRegex("repetição malformada, use {n}, {n,} ou {n,m}", inicio)
         n = int(partes[0])
         if len(partes) == 1:
@@ -200,6 +222,9 @@ class _Parser:
             if self.pos + 1 >= len(self.regex):
                 raise ErroRegex("'\\' no fim da regex, sem nada para escapar", inicio)
             c = self.regex[self.pos + 1]
+            if c.isascii() and c.isalnum():
+                dica = {"d": " (use [0-9])", "w": " (use [a-zA-Z0-9_])", "s": " (use um espaço)"}.get(c, "")
+                raise ErroRegex(f"'\\{c}' não é suportado{dica}", inicio)
             self.pos += 2
         else:
             self.pos += 1
@@ -326,35 +351,37 @@ def precisa_alfabeto(regex):
 # devolve (árvore, alfabeto em ordem)
 # o alfabeto informado só é usado quando a regex tem '.' ou '[^...]'
 def analisar(regex, alfabeto=None):
-    arvore = _Parser(regex).analisar()
-    simbolos = _coletar_simbolos(arvore, set())
-    if precisa_alfabeto(regex):
-        if alfabeto is None:
-            alfabeto = expandir_simbolos(ALFABETO_PADRAO)
-        simbolos = simbolos | set(alfabeto)
-        arvore = _resolver(arvore, simbolos)
+    try:
+        arvore = _Parser(regex).analisar()
+        simbolos = _coletar_simbolos(arvore, set())
+        if precisa_alfabeto(regex):
+            if alfabeto is None:
+                alfabeto = expandir_simbolos(ALFABETO_PADRAO)
+            validar_alfabeto(alfabeto)
+            simbolos = simbolos | set(alfabeto)
+            arvore = _resolver(arvore, simbolos)
+    except RecursionError:
+        raise ErroRegex("a regex é grande demais para ser analisada", 0) from None
     return arvore, sorted(simbolos)
+
+
+# cada item do alfabeto precisa ser um caractere só, e nunca ε
+def validar_alfabeto(alfabeto):
+    for item in alfabeto:
+        if item == EPSILON:
+            raise ErroAlfabeto(f"o alfabeto não pode conter '{EPSILON}'")
+        if len(item) != 1:
+            raise ErroAlfabeto(
+                f"item '{item}' do alfabeto tem mais de um caractere; "
+                "separe os símbolos por vírgula (ex.: 0, 1) ou use faixas (ex.: 0-9)"
+            )
 
 
 # ---------------------------------------------------------------------------
 # Exibição
 # ---------------------------------------------------------------------------
 
-# agrupa símbolos consecutivos em faixas: a, b, c, d -> a-d
-def _compactar(simbolos):
-    ordenados = sorted(simbolos)
-    grupos = []
-    i = 0
-    while i < len(ordenados):
-        j = i
-        while j + 1 < len(ordenados) and ord(ordenados[j + 1]) == ord(ordenados[j]) + 1:
-            j += 1
-        if j - i >= 2:
-            grupos.append(f"{ordenados[i]}-{ordenados[j]}")
-        else:
-            grupos.extend(ordenados[i:j + 1])
-        i = j + 1
-    return "".join(grupos)
+_compactar = compactar
 
 
 def _rotulo(no):

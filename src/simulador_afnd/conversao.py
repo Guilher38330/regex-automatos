@@ -7,7 +7,7 @@
 from collections import deque
 
 from .nucleo import EPSILON, Automato
-from .passos import Passo, formatar_legenda
+from .passos import Passo, agrupar_por_destino, formatar_legenda, rotulo_simbolos
 
 LIMITE_ESTADOS_AFD = 500
 
@@ -50,27 +50,35 @@ def afnd_para_afd(automato, limite=LIMITE_ESTADOS_AFD):
         nome_atual = nomes[atual]
         linhas = []
 
+        destino_por_simbolo = {}
+        novos = set()
         for simbolo in alfabeto:
             alcancados = set()
             for estado in atual:
                 alcancados |= automato.destinos(estado, simbolo)
             destino = frozenset(automato.fecho_epsilon(alcancados))
-
+            destino_por_simbolo[simbolo] = destino
             if len(destino) == 0:
-                linhas.append(f"{nome_atual} --{simbolo}--> ∅ (sem transição)")
                 continue
-
-            if destino in nomes:
-                linhas.append(f"{nome_atual} --{simbolo}--> {_texto_conjunto(destino)} (já existe: {nomes[destino]})")
-            else:
+            if destino not in nomes:
                 if len(nomes) >= limite:
                     raise ErroConversao(
                         f"O AFD passou de {limite} estados; a conversão foi interrompida."
                     )
                 nomes[destino] = f"D{len(nomes)}"
                 fila.append(destino)
-                linhas.append(f"{nome_atual} --{simbolo}--> {_texto_conjunto(destino)} → {nomes[destino]} (novo)")
+                novos.add(destino)
             transicoes.append((nome_atual, simbolo, nomes[destino]))
+
+        # símbolos que vão para o mesmo lugar ficam numa linha só (ex.: [A-Z])
+        for simbolos, destino in agrupar_por_destino(destino_por_simbolo):
+            rotulo = rotulo_simbolos(simbolos)
+            if len(destino) == 0:
+                linhas.append(f"{nome_atual} --{rotulo}--> ∅ (sem transição)")
+            elif destino in novos:
+                linhas.append(f"{nome_atual} --{rotulo}--> {_texto_conjunto(destino)} → {nomes[destino]} (novo)")
+            else:
+                linhas.append(f"{nome_atual} --{rotulo}--> {_texto_conjunto(destino)} (já existe: {nomes[destino]})")
 
         passos.append(Passo(f"Processando {nome_atual} = {_texto_conjunto(atual)}", linhas))
 

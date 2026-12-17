@@ -100,11 +100,11 @@ Passo 3/7: Partição inicial (finais × não finais)
     G0 = {D1, D2, D3}
     G1 = {D0, ∅}
 Passo 4/7: Rodada 1
-    G0 D1: a→G1 b→G0 c→G0
-    G0 D2: a→G1 b→G0 c→G0
-    G0 D3: a→G1 b→G0 c→G0
-    G1 D0: a→G0 b→G1 c→G1
-    G1 ∅: a→G1 b→G1 c→G1
+    G0 D1: a→G1 [bc]→G0
+    G0 D2: a→G1 [bc]→G0
+    G0 D3: a→G1 [bc]→G0
+    G1 D0: a→G0 [bc]→G1
+    G1 ∅: [a-c]→G1
     G1 = {D0, ∅} se dividiu em {D0} e {∅}
 ```
 
@@ -126,6 +126,8 @@ Passo 4/7: Rodada 1
 - A cadeia **inteira** precisa casar com a regex (como `re.fullmatch`).
 - O alfabeto do autômato é o conjunto de símbolos que aparecem na regex. Quando a regex usa `.` ou `[^...]`, o alfabeto é perguntado (Enter usa `a-z, A-Z, 0-9`).
 - Erros de sintaxe mostram a posição: `a(b` → `^ '(' não foi fechado`.
+- Símbolos que levam ao mesmo destino aparecem juntos nos passos (ex.: `D0 --[A-Z]--> ...`), para a saída continuar legível com classes grandes.
+- **Não suportado** (dá erro com explicação, em vez de mudar o significado em silêncio): âncoras `^`/`$` (a cadeia inteira já precisa casar; use `\^` e `\$` para os caracteres), atalhos como `\d`, `\w`, `\s` (use `[0-9]`, `[a-zA-Z0-9_]`, espaço), quantificadores preguiçosos `+?`, `*?`, `??`, e `{,m}` (use `{0,m}`).
 
 ### Os algoritmos
 

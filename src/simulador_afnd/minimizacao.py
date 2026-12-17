@@ -9,9 +9,9 @@ from collections import deque
 
 from .conversao import e_deterministico
 from .nucleo import Automato
-from .passos import Passo, _chave_natural, formatar_legenda
+from .passos import Passo, _chave_natural, agrupar_por_destino, formatar_legenda, rotulo_simbolos
 
-MORTO = "∅"
+MORTO_PADRAO = "∅"
 
 
 def _ordenar(estados):
@@ -53,21 +53,28 @@ def minimizar_afd(automato):
     passos.append(Passo("Estados inalcançáveis", linhas))
 
     # 2. completo o AFD: transição que falta vai para o estado morto
+    # (se já existir um estado com esse nome, uso outro para não misturar)
+    morto = MORTO_PADRAO
+    while morto in automato.estados:
+        morto += "'"
     transicao = {}
     faltando = []
     for estado in _ordenar(estados):
+        sem_transicao = []
         for simbolo in alfabeto:
             destinos = automato.destinos(estado, simbolo)
             if destinos:
                 transicao[(estado, simbolo)] = next(iter(destinos))
             else:
-                transicao[(estado, simbolo)] = MORTO
-                faltando.append(f"{estado} --{simbolo}--> {MORTO}")
+                transicao[(estado, simbolo)] = morto
+                sem_transicao.append(simbolo)
+        if sem_transicao:
+            faltando.append(f"{estado} --{rotulo_simbolos(sem_transicao)}--> {morto}")
     if faltando:
-        estados = estados | {MORTO}
+        estados = estados | {morto}
         for simbolo in alfabeto:
-            transicao[(MORTO, simbolo)] = MORTO
-        linhas = [f"criei o estado morto {MORTO} para as transições que faltavam:"] + ["  " + f for f in faltando]
+            transicao[(morto, simbolo)] = morto
+        linhas = [f"criei o estado morto {morto} para as transições que faltavam:"] + ["  " + f for f in faltando]
     else:
         linhas = ["o AFD já é completo, não precisa de estado morto"]
     passos.append(Passo("Completando o AFD", linhas))
@@ -95,7 +102,8 @@ def minimizar_afd(automato):
             for estado in _ordenar(grupo):
                 assinatura = tuple(grupo_de[transicao[(estado, s)]] for s in alfabeto)
                 por_assinatura.setdefault(assinatura, set()).add(estado)
-                destinos = " ".join(f"{s}→G{g}" for s, g in zip(alfabeto, assinatura))
+                grupos_destino = agrupar_por_destino(dict(zip(alfabeto, assinatura)))
+                destinos = " ".join(f"{rotulo_simbolos(sims)}→G{g}" for sims, g in grupos_destino)
                 linhas.append(f"G{i} {estado}: {destinos}")
             partes = list(por_assinatura.values())
             if len(partes) > 1:
@@ -118,11 +126,11 @@ def minimizar_afd(automato):
         for estado in grupo:
             grupo_de[estado] = i
     grupo_inicial = grupo_de[automato.estado_inicial]
-    grupo_morto = grupo_de.get(MORTO)
+    grupo_morto = grupo_de.get(morto)
 
     if grupo_morto == grupo_inicial:
         # o inicial é equivalente ao estado morto: a linguagem é vazia
-        legenda = {"M0": frozenset(grupos[grupo_inicial] - {MORTO})}
+        legenda = {"M0": frozenset(grupos[grupo_inicial] - {morto})}
         minimo = Automato(alfabeto, ["M0"], "M0", [])
         passos.append(Passo("Resultado", [
             "o estado inicial não alcança nenhum final: a linguagem é vazia",
@@ -154,7 +162,7 @@ def minimizar_afd(automato):
             if destino in nomes:
                 minimo.adicionar_transicao(nome, simbolo, nomes[destino])
 
-    legenda = {nome: frozenset(grupos[g] - {MORTO}) for g, nome in nomes.items()}
+    legenda = {nome: frozenset(grupos[g] - {morto}) for g, nome in nomes.items()}
 
     # 6. o grupo do estado morto não leva a nenhum final, então sai do resultado
     if grupo_morto is not None:
