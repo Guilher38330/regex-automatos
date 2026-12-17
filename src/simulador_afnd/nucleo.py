@@ -5,6 +5,11 @@ EPSILON = "ε"  # usei esse símbolo para a transição vazia
 LIMITE_RAMOS = 200
 
 
+# aviso interno de que a expansão passou do limite de ramos
+class _RamosDemais(Exception):
+    pass
+
+
 class Automato:
 
     def __init__(self, alfabeto, estados, estado_inicial, estados_finais):
@@ -61,7 +66,7 @@ class Simulador:
         # cada ramo é um caminho possível, guardado como lista de (símbolo, estado)
         # no começo o símbolo fica "" porque ainda não li nada
         caminho_inicial = [("", self.automato.estado_inicial)]
-        self.ramos_ativos = self.limitar_ramos(self.expandir_epsilon(caminho_inicial))
+        self.ramos_ativos = self.expandir_todos([caminho_inicial])
 
         # os ramos que morrem eu guardo também, para aparecer na árvore
         self.ramos_mortos = []
@@ -69,7 +74,9 @@ class Simulador:
         self.historico = [self.estados_atuais()]
 
     # pega um caminho e devolve ele junto com os caminhos que continuam por ε
-    def expandir_epsilon(self, caminho):
+    # vistos_globais: estados já alcançados por outro ramo neste passo (modo econômico)
+    # limite: se passar disso, desisto e aviso com _RamosDemais
+    def expandir_epsilon(self, caminho, vistos_globais=None, limite=None):
         resultado = [caminho]
 
         # guardo os estados já visitados para não ficar andando em círculo
@@ -82,25 +89,41 @@ class Simulador:
 
             for destino in sorted(self.automato.destinos(estado, EPSILON)):
                 if destino not in visitados:
+                    if vistos_globais is not None:
+                        if destino in vistos_globais:
+                            continue
+                        vistos_globais.add(destino)
                     novo_caminho = caminho_atual + [(EPSILON, destino)]
                     novos_visitados = visitados | {destino}
                     resultado.append(novo_caminho)
                     fila.append((novo_caminho, novos_visitados))
+                    if limite is not None and len(resultado) > limite:
+                        raise _RamosDemais()
 
         return resultado
 
-    # quando tem ramos demais, fico só com o primeiro ramo de cada estado final
-    # do caminho (os outros chegam no mesmo lugar, então não mudam o resultado)
-    def limitar_ramos(self, ramos):
-        if len(ramos) <= LIMITE_RAMOS:
-            return ramos
+    # expande por ε todos os caminhos de um passo.
+    # Normalmente guardo todos os caminhos (para a árvore de execução). Se passar
+    # de LIMITE_RAMOS, refaço guardando só o primeiro caminho que chega em cada
+    # estado: os outros chegam no mesmo lugar, então o resultado não muda.
+    # (sem isso, regexes como (a?|b?){16} geram milhões de caminhos)
+    def expandir_todos(self, caminhos):
+        resultado = []
+        try:
+            for caminho in caminhos:
+                resultado.extend(self.expandir_epsilon(caminho, limite=LIMITE_RAMOS - len(resultado)))
+            return resultado
+        except _RamosDemais:
+            pass
+
         vistos = set()
         resultado = []
-        for ramo in ramos:
-            estado = ramo[-1][1]
-            if estado not in vistos:
-                vistos.add(estado)
-                resultado.append(ramo)
+        for caminho in caminhos:
+            estado = caminho[-1][1]
+            if estado in vistos:
+                continue
+            vistos.add(estado)
+            resultado.extend(self.expandir_epsilon(caminho, vistos_globais=vistos))
         return resultado
 
     # estados em que o autômato pode estar agora (o último de cada ramo)
@@ -130,7 +153,7 @@ class Simulador:
             return False
 
         simbolo = self.entrada[self.posicao]
-        novos_ramos = []
+        lidos = []  # caminhos que conseguiram ler o símbolo (antes do ε)
 
         for ramo in self.ramos_ativos:
             estado = ramo[-1][1]
@@ -142,11 +165,9 @@ class Simulador:
             else:
                 # aqui é o não determinismo: um ramo novo para cada destino
                 for destino in sorted(destinos):
-                    novo_caminho = ramo + [(simbolo, destino)]
-                    for caminho in self.expandir_epsilon(novo_caminho):
-                        novos_ramos.append(caminho)
+                    lidos.append(ramo + [(simbolo, destino)])
 
-        self.ramos_ativos = self.limitar_ramos(novos_ramos)
+        self.ramos_ativos = self.expandir_todos(lidos)
         self.posicao = self.posicao + 1
         self.historico.append(self.estados_atuais())
         return True
