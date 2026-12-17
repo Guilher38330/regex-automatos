@@ -130,3 +130,36 @@ def test_erros_classes(regex, alfabeto, posicao):
 def test_literais_arvore(regex, alfabeto, esperado):
     # a comparação com o re.fullmatch fica em test_thompson.py (Task 3)
     assert analisar(regex, alfabeto)[0] == esperado
+
+
+# ---------------------------------------------------------------------------
+# Task 3: repetição {n,m}
+# ---------------------------------------------------------------------------
+
+def test_repeticao_arvore():
+    assert analisar("a{2,4}")[0] == analisar("aa(a(a)?)?")[0]
+
+
+def test_repeticao_exata_e_aberta():
+    assert analisar("a{3}")[0] == analisar("aaa")[0]
+    assert analisar("a{2,}")[0] == analisar("aaa*")[0]
+    assert analisar("(ab){0}")[0] == Vazio()
+    assert analisar("a{0,0}")[0] == Vazio()
+
+
+@pytest.mark.parametrize(
+    "regex, posicao",
+    [
+        ("a{4,2}", 1),
+        ("a{}", 1),
+        ("a{a}", 1),
+        ("a{,3}", 1),
+        ("a{101}", 1),
+        ("a{2", 1),
+        ("{2}", 0),
+    ],
+)
+def test_repeticao_erros(regex, posicao):
+    with pytest.raises(ErroRegex) as erro:
+        analisar(regex)
+    assert erro.value.posicao == posicao
