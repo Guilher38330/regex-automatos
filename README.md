@@ -14,6 +14,7 @@ Simulador interativo de **Autômatos Finitos Não Determinísticos (AFND)** e **
   - [2. Especificação, Validação e JSON (`persistencia.py`)](#2-especificação-validação-e-json-persistenciapy)
   - [3. Visualização e Simulação no Terminal (`visualizacao.py`)](#3-visualização-e-simulação-no-terminal-visualizacaopy)
   - [4. Exemplos Prontos e Testes (`exemplos.py`)](#4-exemplos-prontos-e-testes-exemplospy)
+- [Regex → AFND-ε → AFD → AFD mínimo](#regex--afnd-ε--afd--afd-mínimo)
 - [Estrutura do Repositório](#-estrutura-do-repositório)
 - [Como Executar](#-como-executar)
 - [Formato JSON dos Autômatos](#-formato-json-dos-autômatos)
@@ -31,6 +32,7 @@ Este simulador permite:
 - Visualizar a tabela de transições no terminal e o grafo/árvore de execução via **Graphviz**.
 - Simular entradas **passo a passo** (acompanhando todos os ramos ativos e mortos) ou **executar tudo** de uma vez.
 - Testar 4 autômatos clássicos já prontos e validados por uma suíte com 56 casos de teste.
+- **Gerar autômatos a partir de expressões regulares** (construção de Thompson), **converter qualquer AFND/AFND-ε em AFD** (construção de subconjuntos) e **minimizar o AFD** (refinamento de partições), mostrando cada passo dos algoritmos. Tudo implementado do zero, sem o módulo `re`.
 
 ---
 
@@ -75,6 +77,77 @@ A função `testar_exemplos()` valida **56 casos de teste** (entradas aceitas e 
 
 ---
 
+## Regex → AFND-ε → AFD → AFD mínimo
+
+Extensão do simulador que percorre o caminho clássico da teoria de linguagens formais:
+
+```text
+regex ──Thompson──▶ AFND-ε ──subconjuntos──▶ AFD ──Moore──▶ AFD mínimo
+```
+
+Cada etapa **mostra os passos** no terminal (com `Enter` avança, `t` mostra tudo, `q` pula), desenha o grafo com Graphviz e vira o **autômato atual** do menu, podendo ser simulado passo a passo, salvo em JSON ou levado para a etapa seguinte.
+
+### Exemplo: `a(b|c)*`
+
+| AFND-ε (Thompson) | AFD (subconjuntos) | AFD mínimo |
+|:---:|:---:|:---:|
+| ![AFND-ε](docs/img/abc_afnd.png) | ![AFD](docs/img/abc_afd.png) | ![AFD mínimo](docs/img/abc_minimo.png) |
+
+Trecho da minimização mostrada no terminal:
+
+```text
+Passo 3/7: Partição inicial (finais × não finais)
+    G0 = {D1, D2, D3}
+    G1 = {D0, ∅}
+Passo 4/7: Rodada 1
+    G0 D1: a→G1 b→G0 c→G0
+    G0 D2: a→G1 b→G0 c→G0
+    G0 D3: a→G1 b→G0 c→G0
+    G1 D0: a→G0 b→G1 c→G1
+    G1 ∅: a→G1 b→G1 c→G1
+    G1 = {D0, ∅} se dividiu em {D0} e {∅}
+```
+
+### Sintaxe suportada
+
+| Construção | Exemplo | Observação |
+|---|---|---|
+| Literal | `a` | qualquer caractere que não seja metacaractere |
+| Concatenação | `ab` | implícita |
+| União | `a\|b` | menor precedência |
+| Kleene / mais / opcional | `a*`, `a+`, `a?` | pós-fixos |
+| Agrupamento | `(ab)` | `()` vazio representa ε |
+| Classe | `[a-z0-9_]` | faixas e literais; `-` é literal no início/fim |
+| Classe negada | `[^0-9]` | complemento em relação ao alfabeto |
+| Ponto | `.` | qualquer símbolo do alfabeto |
+| Escape | `\*`, `\.`, `\\`, `\[` | torna o metacaractere literal |
+| Repetição | `a{3}`, `a{2,}`, `a{2,4}` | reescrita antes do Thompson: `a{2,4}` → `aa(a(a)?)?` (máximo 100) |
+
+- A cadeia **inteira** precisa casar com a regex (como `re.fullmatch`).
+- O alfabeto do autômato é o conjunto de símbolos que aparecem na regex. Quando a regex usa `.` ou `[^...]`, o alfabeto é perguntado (Enter usa `a-z, A-Z, 0-9`).
+- Erros de sintaxe mostram a posição: `a(b` → `^ '(' não foi fechado`.
+
+### Os algoritmos
+
+- **`regex.py`** — parser recursivo descendente (uma função por nível de precedência: `|` → concatenação → `* + ? {}` → átomo) que monta a árvore da expressão. A árvore e a notação pós-fixa são exibidas antes da construção.
+- **`thompson.py`** — construção de Thompson: cada nó da árvore vira um fragmento com um estado de início e um de fim, ligados por transições `ε`.
+- **`conversao.py`** — construção de subconjuntos: cada estado `Di` do AFD representa um conjunto de estados do AFND (com fecho-ε). Só os conjuntos alcançáveis são criados, e a legenda `D1 = {q1, q2, ...}` acompanha o resultado.
+- **`minimizacao.py`** — algoritmo de Moore: remove os inalcançáveis, completa o AFD com um estado morto `∅`, separa finais × não finais e refina os grupos a cada rodada pela "assinatura" de cada estado (em que grupo cai com cada símbolo). O grupo do estado morto é removido do resultado.
+
+### Vitrine: a regex das placas
+
+A regex `[A-Z]{3}(-?[0-9]{4}|[0-9][A-Z][0-9]{2})` gera um autômato que aceita e rejeita exatamente os mesmos casos do autômato de placas feito à mão (teste `test_vitrine_placas_igual_ao_automato_feito_a_mao`).
+
+| AFD mínimo das placas |
+|:---:|
+| ![Placas](docs/img/placas_minimo.png) |
+
+### Testes
+
+A suíte em `tests/` (com `pytest`) compara os autômatos gerados com o `re.fullmatch` do Python em todas as cadeias curtas (alfabetos pequenos) ou em cadeias aleatórias, e confere que AFD e AFD mínimo aceitam o mesmo que o autômato original, inclusive para os 4 exemplos prontos.
+
+---
+
 ## Estrutura do Repositório
 
 ```text
@@ -82,6 +155,7 @@ simulador-afnd/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
+├── requirements-dev.txt                 # pytest (desenvolvimento)
 ├── .gitignore
 ├── main.py                              # Ponto de entrada CLI (menu interativo e testes)
 ├── exemplos/                            # Autômatos pré-gerados em JSON
@@ -94,8 +168,16 @@ simulador-afnd/
         ├── __init__.py
         ├── nucleo.py                    # Classe Automato, Simulador e fecho-ε
         ├── persistencia.py              # Validação, entrada no terminal e JSON
-        ├── visualizacao.py              # Grafos Graphviz, árvore e simulação
-        └── exemplos.py                  # 4 exemplos prontos e suíte de testes
+        ├── visualizacao.py              # Grafos Graphviz, árvore, simulação e passos
+        ├── exemplos.py                  # 4 exemplos prontos e suíte de testes
+        ├── regex.py                     # Parser de regex (árvore, pós-fixa, alfabeto)
+        ├── thompson.py                  # Regex → AFND-ε
+        ├── conversao.py                 # AFND-ε → AFD (subconjuntos)
+        ├── minimizacao.py               # AFD → AFD mínimo (Moore)
+        ├── passos.py                    # Estrutura dos passos exibidos
+        └── pipeline.py                  # Encadeia regex → AFD mínimo
+tests/                                   # Testes com pytest
+docs/img/                                # Imagens usadas neste README
 ```
 
 ---
@@ -124,7 +206,21 @@ simulador-afnd/
    python3 main.py
    ```
 
-5. **(Opcional) Regere os arquivos JSON de exemplo:**
+5. **Gere os autômatos de uma regex direto pela linha de comando:**
+   ```bash
+   python3 main.py --regex "a(b|c)*"
+   python3 main.py --regex "a.c" --alfabeto "a-z"           # alfabeto para '.' e '[^...]'
+   python3 main.py --regex "a(b|c)*" --saida docs/img/abc   # nome dos PNGs gerados
+   ```
+   No menu interativo, as opções **8** (criar autômato a partir de regex), **9** (converter o autômato atual para AFD) e **10** (minimizar o AFD atual) fazem o mesmo passo a passo.
+
+6. **Rode a suíte de testes com pytest:**
+   ```bash
+   pip install -r requirements-dev.txt
+   python3 -m pytest
+   ```
+
+7. **(Opcional) Regere os arquivos JSON de exemplo:**
    ```bash
    python3 main.py --gerar-exemplos
    ```
