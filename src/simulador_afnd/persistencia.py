@@ -176,10 +176,6 @@ def carregar_json(caminho):
 
 
 def pasta_exemplos_padrao():
-    if os.path.isdir("exemplos"):
-        return "exemplos"
-    if os.path.isdir("/content"):
-        return "/content/exemplos"
     return "exemplos"
 
 

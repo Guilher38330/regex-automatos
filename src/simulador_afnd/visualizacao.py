@@ -1,14 +1,12 @@
 # Visualização do grafo, árvore de execução e simulação no terminal
 
+import os
+import shutil
+
 try:
     import graphviz
 except ImportError:
     graphviz = None
-
-try:
-    from IPython.display import display
-except ImportError:
-    display = None
 
 from .nucleo import EPSILON, Simulador, formatar_caminho
 
@@ -263,14 +261,30 @@ def desenhar_arvore_execucao(simulador, max_ramos=60):
     return dot
 
 
+def _renderizar_para_arquivo(dot, nome_base, pasta="saidas"):
+    if shutil.which("dot") is None:
+        return None
+    os.makedirs(pasta, exist_ok=True)
+    caminho_base = os.path.join(pasta, nome_base)
+    return dot.render(caminho_base, format="png", cleanup=True)
+
+
 def exibir_grafo(automato, estados_ativos=None):
-    if graphviz is not None and display is not None:
-        display(desenhar_automato(automato, estados_ativos))
+    if graphviz is None or shutil.which("dot") is None:
+        return None
+    caminho = _renderizar_para_arquivo(desenhar_automato(automato, estados_ativos), "grafo")
+    if caminho:
+        print(f"Grafo salvo em: {caminho}")
+    return caminho
 
 
 def exibir_arvore(simulador):
-    if graphviz is not None and display is not None:
-        display(desenhar_arvore_execucao(simulador))
+    if graphviz is None or shutil.which("dot") is None:
+        return None
+    caminho = _renderizar_para_arquivo(desenhar_arvore_execucao(simulador), "arvore_execucao")
+    if caminho:
+        print(f"Árvore de execução salva em: {caminho}")
+    return caminho
 
 
 def imprimir_estado_simulacao(simulador):

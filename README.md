@@ -16,8 +16,6 @@ Simulador interativo de **Autômatos Finitos Não Determinísticos (AFND)** e **
   - [4. Exemplos Prontos e Testes (`exemplos.py`)](#4-exemplos-prontos-e-testes-exemplospy)
 - [Estrutura do Repositório](#-estrutura-do-repositório)
 - [Como Executar](#-como-executar)
-  - [No Terminal (Local)](#no-terminal-local)
-  - [No Google Colab](#no-google-colab)
 - [Formato JSON dos Autômatos](#-formato-json-dos-autômatos)
 - [Licença](#-licença)
 
@@ -86,7 +84,6 @@ simulador-afnd/
 ├── requirements.txt
 ├── .gitignore
 ├── main.py                              # Ponto de entrada CLI (menu interativo e testes)
-├── Trabalho_final_computabilidade.ipynb # Notebook original para Google Colab
 ├── exemplos/                            # Autômatos pré-gerados em JSON
 │   ├── 01_numeros_reais.json
 │   ├── 02_palavras_chave_python.json
@@ -105,19 +102,17 @@ simulador-afnd/
 
 ## Como Executar
 
-### No Terminal (Local)
-
 1. **Clone o repositório:**
    ```bash
    git clone <URL_DO_REPOSITORIO>
    cd simulador-afnd
    ```
 
-2. **(Opcional) Instale as dependências para geração de grafos:**
+2. **(Opcional) Instale o suporte a geração de imagens com Graphviz:**
    ```bash
    pip install -r requirements.txt
    ```
-   > **Nota:** O simulador de terminal funciona normalmente mesmo sem o pacote `graphviz` instalado (apenas os gráficos visuais do Graphviz dependem dele).
+   > **Nota:** O simulador funciona integralmente no terminal mesmo sem `graphviz` instalado. Caso tenha o pacote Python `graphviz` e o binário `dot` instalados no sistema, os grafos e árvores de execução serão salvos automaticamente em PNG na pasta `saidas/`.
 
 3. **Execute a suíte de testes automatizados:**
    ```bash
@@ -133,12 +128,6 @@ simulador-afnd/
    ```bash
    python3 main.py --gerar-exemplos
    ```
-
-### No Google Colab
-
-1. Abra o arquivo `Trabalho_final_computabilidade.ipynb` no Google Colab.
-2. No menu superior, clique em **Ambiente de execução → Executar tudo**.
-3. Utilize o menu interativo na **Seção 5** para testar exemplos, criar autômatos, visualizar os grafos e simular passo a passo.
 
 ---
 
