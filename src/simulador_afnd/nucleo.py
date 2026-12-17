@@ -1,5 +1,9 @@
 EPSILON = "ε"  # usei esse símbolo para a transição vazia
 
+# acima disso o simulador junta ramos que terminam no mesmo estado
+# (os autômatos gerados por regex têm muitas transições ε e os ramos explodem)
+LIMITE_RAMOS = 200
+
 
 class Automato:
 
@@ -57,7 +61,7 @@ class Simulador:
         # cada ramo é um caminho possível, guardado como lista de (símbolo, estado)
         # no começo o símbolo fica "" porque ainda não li nada
         caminho_inicial = [("", self.automato.estado_inicial)]
-        self.ramos_ativos = self.expandir_epsilon(caminho_inicial)
+        self.ramos_ativos = self.limitar_ramos(self.expandir_epsilon(caminho_inicial))
 
         # os ramos que morrem eu guardo também, para aparecer na árvore
         self.ramos_mortos = []
@@ -83,6 +87,20 @@ class Simulador:
                     resultado.append(novo_caminho)
                     fila.append((novo_caminho, novos_visitados))
 
+        return resultado
+
+    # quando tem ramos demais, fico só com o primeiro ramo de cada estado final
+    # do caminho (os outros chegam no mesmo lugar, então não mudam o resultado)
+    def limitar_ramos(self, ramos):
+        if len(ramos) <= LIMITE_RAMOS:
+            return ramos
+        vistos = set()
+        resultado = []
+        for ramo in ramos:
+            estado = ramo[-1][1]
+            if estado not in vistos:
+                vistos.add(estado)
+                resultado.append(ramo)
         return resultado
 
     # estados em que o autômato pode estar agora (o último de cada ramo)
@@ -128,7 +146,7 @@ class Simulador:
                     for caminho in self.expandir_epsilon(novo_caminho):
                         novos_ramos.append(caminho)
 
-        self.ramos_ativos = novos_ramos
+        self.ramos_ativos = self.limitar_ramos(novos_ramos)
         self.posicao = self.posicao + 1
         self.historico.append(self.estados_atuais())
         return True
@@ -151,6 +169,20 @@ class Simulador:
         if self.aceitou():
             return "ACEITA"
         return "REJEITADA"
+
+
+# diz se o autômato aceita a cadeia, andando com o conjunto de estados
+# (não guarda os caminhos, então é rápido mesmo com muitas transições ε)
+def aceita(automato, cadeia):
+    atuais = automato.fecho_epsilon({automato.estado_inicial})
+    for simbolo in cadeia:
+        proximos = set()
+        for estado in atuais:
+            proximos |= automato.destinos(estado, simbolo)
+        atuais = automato.fecho_epsilon(proximos)
+        if len(atuais) == 0:
+            return False
+    return len(atuais & automato.estados_finais) > 0
 
 
 # deixa o caminho em texto para imprimir, fica assim: q0 --a--> q1 --ε--> q2

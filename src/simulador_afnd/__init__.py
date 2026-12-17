@@ -1,6 +1,6 @@
 """Simulador de AFND e AFND-ε."""
 
-from .nucleo import EPSILON, Automato, Simulador, formatar_caminho
+from .nucleo import EPSILON, Automato, Simulador, aceita, formatar_caminho
 from .persistencia import (
     automato_para_dict,
     carregar_json,
@@ -22,8 +22,15 @@ from .visualizacao import (
     exibir_arvore,
     exibir_grafo,
     imprimir_estado_simulacao,
+    exibir_passos,
     simular_terminal,
 )
+from .passos import Passo, formatar_legenda
+from .regex import ALFABETO_PADRAO, ErroRegex, analisar, arvore_para_posfixa, arvore_para_texto, precisa_alfabeto
+from .thompson import regex_para_afnd
+from .conversao import ErroConversao, LIMITE_ESTADOS_AFD, afnd_para_afd, e_deterministico
+from .minimizacao import minimizar_afd
+from .pipeline import ResultadoPipeline, descricao_com_legenda, executar_pipeline
 from .exemplos import (
     EXEMPLOS,
     criar_binarios_101_ou_00,
