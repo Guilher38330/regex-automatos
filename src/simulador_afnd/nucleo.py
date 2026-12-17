@@ -153,6 +153,20 @@ class Simulador:
         return "REJEITADA"
 
 
+# diz se o autômato aceita a cadeia, andando com o conjunto de estados
+# (não guarda os caminhos, então é rápido mesmo com muitas transições ε)
+def aceita(automato, cadeia):
+    atuais = automato.fecho_epsilon({automato.estado_inicial})
+    for simbolo in cadeia:
+        proximos = set()
+        for estado in atuais:
+            proximos |= automato.destinos(estado, simbolo)
+        atuais = automato.fecho_epsilon(proximos)
+        if len(atuais) == 0:
+            return False
+    return len(atuais & automato.estados_finais) > 0
+
+
 # deixa o caminho em texto para imprimir, fica assim: q0 --a--> q1 --ε--> q2
 def formatar_caminho(caminho):
     texto = caminho[0][1]
