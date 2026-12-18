@@ -1,24 +1,30 @@
-# Simulador de AFND e AFND-ε
+# regex-automatos
 
-Simulador interativo de **Autômatos Finitos Não Determinísticos (AFND)** e **Autômatos Finitos Não Determinísticos com transições vazias (AFND-ε)**, desenvolvido como trabalho final da disciplina de Computabilidade na **Universidade de Santa Cruz do Sul (UNISC)** — Departamento de Engenharias, Arquitetura e Computação.
+**Do regex ao AFD mínimo, passo a passo.**
 
-> **Autor:** **Guilherme José Weis** — Desenvolvimento integral do projeto (núcleo do simulador, especificação via terminal, validação, persistência em JSON, visualização com Graphviz, exemplos prontos e testes automatizados).
+Gera autômatos finitos a partir de expressões regulares (Thompson), converte AFND-ε em AFD (construção de subconjuntos) e minimiza o resultado (Moore), mostrando cada passo no terminal. Inclui um simulador interativo de **Autômatos Finitos Não Determinísticos (AFND)** e **com transições vazias (AFND-ε)**. Feito em Python, sem usar o módulo `re` para reconhecer as cadeias.
+
+![AFD mínimo da regex de placas de veículos](docs/img/placas_minimo.png)
+
+> **Origem:** o simulador nasceu como trabalho final da disciplina de Computabilidade na **Universidade de Santa Cruz do Sul (UNISC)** — Departamento de Engenharias, Arquitetura e Computação. A parte de regex, conversão para AFD e minimização foi adicionada depois, como extensão do projeto.
+
+> **Autor:** **Guilherme José Weis** — simulador original (núcleo, especificação via terminal, validação, persistência em JSON, visualização com Graphviz, exemplos prontos e seus testes). A extensão de regex, conversão para AFD e minimização foi desenvolvida com apoio de IA (Claude Code).
 
 ---
 
 ## Sumário
 
-- [Visão Geral](#-visão-geral)
-- [Como Funciona](#-como-funciona)
+- [Visão Geral](#visão-geral)
+- [Como Funciona](#como-funciona)
   - [1. Núcleo do Simulador (`nucleo.py`)](#1-núcleo-do-simulador-nucleopy)
   - [2. Especificação, Validação e JSON (`persistencia.py`)](#2-especificação-validação-e-json-persistenciapy)
   - [3. Visualização e Simulação no Terminal (`visualizacao.py`)](#3-visualização-e-simulação-no-terminal-visualizacaopy)
   - [4. Exemplos Prontos e Testes (`exemplos.py`)](#4-exemplos-prontos-e-testes-exemplospy)
 - [Regex → AFND-ε → AFD → AFD mínimo](#regex--afnd-ε--afd--afd-mínimo)
-- [Estrutura do Repositório](#-estrutura-do-repositório)
-- [Como Executar](#-como-executar)
-- [Formato JSON dos Autômatos](#-formato-json-dos-autômatos)
-- [Licença](#-licença)
+- [Estrutura do Repositório](#estrutura-do-repositório)
+- [Como Executar](#como-executar)
+- [Formato JSON dos Autômatos](#formato-json-dos-autômatos)
+- [Licença](#licença)
 
 ---
 
@@ -26,7 +32,7 @@ Simulador interativo de **Autômatos Finitos Não Determinísticos (AFND)** e **
 
 Diferente de um autômato determinístico (AFD), um **AFND** pode seguir múltiplos caminhos simultaneamente a partir de um mesmo par `(estado, símbolo)`, e um **AFND-ε** permite ainda transições espontâneas sem consumir símbolos da entrada (`ε`).
 
-Este simulador permite:
+Este projeto permite:
 - Especificar novos autômatos diretamente pelo terminal (com suporte a intervalos como `0-9`, `a-z`, `A-Z` e transições `ε`).
 - Carregar e salvar autômatos em arquivos **JSON**.
 - Visualizar a tabela de transições no terminal e o grafo/árvore de execução via **Graphviz**.
@@ -153,7 +159,7 @@ A suíte em `tests/` (com `pytest`) compara os autômatos gerados com o `re.full
 ## Estrutura do Repositório
 
 ```text
-simulador-afnd/
+regex-automatos/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
@@ -188,8 +194,8 @@ docs/img/                                # Imagens usadas neste README
 
 1. **Clone o repositório:**
    ```bash
-   git clone <URL_DO_REPOSITORIO>
-   cd simulador-afnd
+   git clone https://github.com/Guilher38330/regex-automatos.git
+   cd regex-automatos
    ```
 
 2. **(Opcional) Instale o suporte a geração de imagens com Graphviz:**
@@ -254,4 +260,4 @@ docs/img/                                # Imagens usadas neste README
 ## Licença
 
 Este projeto está licenciado sob a licença **MIT** — veja o arquivo [LICENSE](LICENSE) para mais detalhes.  
-Desenvolvido exclusivamente por **Guilherme José Weis** (2026).
+Autor: **Guilherme José Weis** (2026).
